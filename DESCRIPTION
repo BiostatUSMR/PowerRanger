@@ -9,7 +9,6 @@ Authors@R: c(
     person("Typhania", "Akoto",       role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"),
     person("USMR", "CHU de Bordeaux", role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"))
 Maintainer: Aurore Georget <biostatisticiens.usmr@chu-bordeaux.fr>
-
 Description: Provides tools for the design of clinical trials, including 
     randomization and treatment allocation list generation 
     and sample size calculation.
@@ -33,7 +32,6 @@ Description: Provides tools for the design of clinical trials, including
       Teerenstra et al. (2012) <doi:10.1002/sim.5352>;
       Wassmer and Brannath (2025, ISBN:978-3-031-89668-2);
       Woertman et al. (2013) <doi:10.1016/j.jclinepi.2013.01.009>.
-      
 License: MIT + file LICENSE
 Depends: R (>= 4.1.0)
 Encoding: UTF-8
