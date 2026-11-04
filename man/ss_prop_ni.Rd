@@ -72,10 +72,22 @@ Hypotheses:
 Only the chi-squared test is currently available for non-inferiority calculations.
 }
 \examples{
-\dontrun{
 # Chi-squared test with equal group sizes
+ss_prop_ni(
+  p1     = c(0.20, 0.30),
+  p2     = 0.70,
+  marge  = c(0.01, 0.15, 0.30),
+  power  = c(0.80, 0.90),
+  alpha  = 0.025
+)
 
 # Chi-squared test with unequal group sizes (kappa = 2)
-}
+ss_prop_ni(
+  p1     = 0.20,
+  p2     = 0.70,
+  marge  = c(0.01, 0.15, 0.30),
+  kappa  = 2,
+  missing_prop = c(0.05, 0.10)
+)
 
 }

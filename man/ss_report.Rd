@@ -58,7 +58,6 @@ browser. When the results table is wider than the available display area,
 a horizontal scrollbar is automatically provided.
 }
 \examples{
-\dontrun{
 # Calculate the sample size for a superiority trial comparing two means
 res <- ss_mean_sup(
   mu1   = 10,
@@ -78,6 +77,10 @@ res_cluster <- ss_cluster(
 )
 
 # Generate the HTML report
+local({
+old_wd <- getwd()
+setwd(tempdir())
+
 ss_report(
   result = res_cluster,
   file = "sample_size_report.html",
@@ -86,6 +89,7 @@ ss_report(
   methodologiste = "Methodologist name",
   biostatisticien = "Biostatistician name"
 )
-}
+setwd(old_wd)
+})
 
 }

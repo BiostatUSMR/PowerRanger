@@ -53,8 +53,6 @@ Calculates the required sample size to estimate, with a specified level of preci
 }
 }
 \examples{
-\dontrun{
 ss_precision(p=c(0.10,0.15,0.20,0.25,0.30,0.35,0.40),
 missing_prop =c(0.1,0.2))
-}
 }

@@ -55,6 +55,10 @@
 #' )
 #'
 #' # Generate the HTML report
+#' local({
+#' old_wd <- getwd()
+#' setwd(tempdir())
+#'
 #' ss_report(
 #'   result = res_cluster,
 #'   file = "sample_size_report.html",
@@ -63,6 +67,8 @@
 #'   methodologiste = "Methodologist name",
 #'   biostatisticien = "Biostatistician name"
 #' )
+#' setwd(old_wd)
+#' })
 #'
 
 ss_report <- function(

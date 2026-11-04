@@ -18,7 +18,7 @@ ss_phase2(
 \item{p0}{Numeric vector. Success proportion under the null hypothesis, corresponding to an unacceptable response rate.}
 
 \item{p1}{Numeric vector. Expected success proportion under the alternative hypothesis.
-Very small differences between \code{p1} and \code{p0} may result in long computation times, particularly when
+Small differences between \code{p1} and \code{p0} may result in large required sample sizes, particularly with
 \code{method = "fleming"}.}
 
 \item{alpha}{Numeric vector. Type I error rate. Defaults to \code{0.05}.}
@@ -64,13 +64,18 @@ observed success rate is sufficiently promising to justify further
 investigation in a subsequent phase III trial.
 }
 \examples{
- \dontrun{
 ss_phase2(
   p0 = c(0.10,0.20),
   p1 = c(0.30,0.40),
   method = "ahern",
   missing_prop = 0.1,
   nmax = 50)
-  }
 
+}
+\references{
+A'Hern RP (2001). Sample size tables for exact single-stage phase II designs.
+Statistics in Medicine, 20(6), 859-866.
+
+Fleming TR (1982). One-sample multiple testing procedure for phase II clinical trials.
+Biometrics, 38(1), 143-151.
 }

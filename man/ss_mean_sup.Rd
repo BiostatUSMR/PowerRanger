@@ -48,7 +48,8 @@ hypothesis. Defaults to \code{0}. Must contain a single value.}
 
 \item{kappa}{Numeric. Allocation ratio \code{n1 / n2}. Defaults to \code{1},
 corresponding to equal group sizes. Must contain a single value.
-A value greater than \code{1} allocates more subjects to group 1.}
+A value greater than \code{1} allocates more subjects to group 1.
+This parameter is ignored when \code{choice = "wilcoxon"}.}
 
 \item{missing_prop}{Numeric vector. Proportion of missing data. Defaults to \code{0}.
 Used to calculate \code{n1_pdv}, \code{n2_pdv}, and \code{n_total_pdv}.}
@@ -63,7 +64,7 @@ Used to calculate \code{n1_pdv}, \code{n2_pdv}, and \code{n_total_pdv}.}
 \item \code{"student"}: Student's t-test assuming equal variances.
 \item \code{"welch"}: Welch's t-test allowing unequal variances.
 \item \code{"wilcoxon"}: Wilcoxon-Mann-Whitney non-parametric test.
-This method does not support unequal allocation through \code{kappa}.
+The allocation ratio is determined by simulation and is independent of \code{kappa}.
 }}
 }
 \value{
@@ -71,12 +72,12 @@ A data frame with one row for each combination of input parameters and the follo
 \itemize{
 \item \code{test}: Statistical method used.
 \item \code{mu1}, \code{mu2}: Expected group means.
-\item \code{thetaH0}: Difference under the null hypothesis, when applicable.
 \item \code{sd}: Common standard deviation for Student's t-test.
 \item \code{sd1}, \code{sd2}: Group-specific standard deviations for Welch's or Wilcoxon tests.
 \item \code{puissance}: Desired statistical power.
 \item \code{alpha}: Type I error rate.
 \item \code{kappa}: Allocation ratio \code{n1 / n2}.
+For Wilcoxon, this is the ratio obtained from the simulated sample sizes.
 \item \code{missing_prop}: Proportion of missing data.
 \item \code{n1}, \code{n2}: Required sample sizes in groups 1 and 2.
 \item \code{n_total}: Total required sample size.
@@ -91,8 +92,23 @@ Calculates the required sample size to compare two treatment groups for a
 continuous endpoint in the context of a superiority trial.
 }
 \examples{
-\dontrun{
 # Student's t-test with equal group sizes
-}
+ss_mean_sup(
+  mu1    = c(55, 60),
+  mu2    = 50,
+  sd     = 10,
+  power  = c(0.80, 0.90),
+  choice = "student"
+)
+
+# Welch's t-test with unequal group sizes (kappa = 1/2)
+ss_mean_sup(
+  mu1    = c(55, 60),
+  mu2    = 50,
+  sd1    = 10,
+  sd2    = 15,
+  kappa  = 1/2,
+  choice = "welch"
+)
 
 }

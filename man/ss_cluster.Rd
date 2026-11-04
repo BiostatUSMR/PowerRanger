@@ -67,7 +67,6 @@ ss_cluster(n_ind = res, schema = "crt", m = 25, icc = 0.05)
 }
 }
 \examples{
-\dontrun{
 # Standard CRT with a continuous non-inferiority endpoint
 res <- ss_mean_ni(
   mu1    = 10,
@@ -98,14 +97,14 @@ ss_cluster(
   icc     = c(0.05, 0.10),
   k_steps = c(3, 5)
 )
-}
 
 }
 \references{
 Donner A, Klar N (2000). Design and Analysis of Cluster Randomization Trials.
 
-Eldridge SM et al. (2006). Intracluster correlation and sample size.
-\emph{Stat Med}, 25(8), 1292-1310.
+Eldridge SM et al. (2006). Sample size for cluster randomized trials:
+effect of coefficient of variation of cluster size and analysis method.
+\emph{Int J Epidemiol}, 35(5), 1292-1300.
 
 Teerenstra S et al. (2012). A simple sample size formula for analysis of
 covariance in cluster randomized trials. \emph{Stat Med}, 31(20), 2169-2178.

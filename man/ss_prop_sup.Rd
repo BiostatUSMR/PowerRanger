@@ -78,11 +78,33 @@ Calculates the required sample size to compare two treatment groups for a
 binary endpoint in the context of a superiority trial.
 }
 \examples{
-\dontrun{
 # Chi-squared test with equal group sizes
+ss_prop_sup(
+  p1           = c(0.20, 0.30),
+  p2           = 0.70,
+  power        = c(0.80, 0.90),
+  missing_prop = 0.5,
+  kappa        = 1,
+  choice       = "khi2",
+  sided        = 2
+)
+
 # Fisher's exact test with unequal group sizes
+ss_prop_sup(
+  p1           = 0.20,
+  p2           = 0.70,
+  power        = 0.80,
+  kappa        = 0.5,
+  choice       = "fisher",
+  sided        = 2
+)
 
 # McNemar's test for paired data
-}
+ss_prop_sup(
+  p01    = 0.10,
+  p10    = 0.50,
+  power  = 0.80,
+  choice = "mcnemar"
+)
 
 }
