@@ -51,33 +51,29 @@
 #' The result is assigned the attribute \code{ssdesignr_type = "mean_ni"},
 #' which allows its validation when passed to \code{\link{ss_cluster}}.
 #'
-#' @importFrom dplyr mutate filter select
-#' @importFrom purrr pmap map_dbl
 #' @importFrom rpact getSampleSizeMeans
 #'
 #' @examples
-#' \dontrun{
 #' # Student's t-test with equal group sizes
-# ss_mean_ni(
-#   mu1    = 50,
-#   mu2    = 50,
-#   sd     = 10,
-#   marge  = c(1, 5, 10),
-#   power  = c(0.80, 0.90),
-#   choice = "student"
-# )
+#' ss_mean_ni(
+#'  mu1    = 50,
+#'  mu2    = 50,
+#'  sd     = 10,
+#'  marge  = c(1, 5, 10),
+#'  power  = c(0.80, 0.90),
+#'  choice = "student"
+#')
 #'
 #' # Welch's t-test with unequal group sizes (kappa = 1/2)
-# ss_mean_ni(
-#   mu1    = 50,
-#   mu2    = 50,
-#   sd1    = 10,
-#   sd2    = 15,
-#   marge  = c(1, 5, 10),
-#   kappa  = 1/2,
-#   choice = "welch"
-# )
-#' }
+#' ss_mean_ni(
+#'  mu1    = 50,
+#'  mu2    = 50,
+#'  sd1    = 10,
+#'  sd2    = 15,
+#'  marge  = c(1, 5, 10),
+#'  kappa  = 1/2,
+#'  choice = "welch"
+#')
 #'
 #' @export
 

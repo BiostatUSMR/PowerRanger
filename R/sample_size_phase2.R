@@ -8,7 +8,7 @@
 #'
 #' @param p0 Numeric vector. Success proportion under the null hypothesis, corresponding to an unacceptable response rate.
 #' @param p1 Numeric vector. Expected success proportion under the alternative hypothesis.
-#' Very small differences between \code{p1} and \code{p0} may result in long computation times, particularly when
+#' Small differences between \code{p1} and \code{p0} may result in large required sample sizes, particularly with
 #' \code{method = "fleming"}.
 #' @param alpha Numeric vector. Type I error rate. Defaults to \code{0.05}.
 #' @param power Numeric vector. Desired statistical power. Defaults to \code{0.80}.
@@ -26,10 +26,6 @@
 #' @param nmax Numeric. Maximum sample size considered by the exhaustive search
 #' used with A'Hern's method. Defaults to \code{200}.
 #'
-#' @importFrom dplyr mutate select
-#' @importFrom purrr pmap map_dbl
-#' @importFrom stats pbinom qnorm
-#'
 #' @return A data frame with one row for each combination of input parameters and the following columns:
 #' \itemize{
 #' \item \code{methode}: Sample size calculation method.
@@ -44,18 +40,23 @@
 #' \item \code{n_succes}: Minimum number of successes required to declare
 #'  the treatment sufficiently promising.
 #' }
-
+#'
+#' @references
+#' A'Hern RP (2001). Sample size tables for exact single-stage phase II designs.
+#' Statistics in Medicine, 20(6), 859-866.
+#'
+#' Fleming TR (1982). One-sample multiple testing procedure for phase II clinical trials.
+#' Biometrics, 38(1), 143-151.
+#'
 #' @export
 #'
 #' @examples
-#'  \dontrun{
 #' ss_phase2(
 #'   p0 = c(0.10,0.20),
 #'   p1 = c(0.30,0.40),
 #'   method = "ahern",
 #'   missing_prop = 0.1,
 #'   nmax = 50)
-#'   }
 #'
 ss_phase2 <- function(
     p0,

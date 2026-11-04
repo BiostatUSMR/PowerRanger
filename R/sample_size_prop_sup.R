@@ -49,42 +49,36 @@
 #' The result is assigned the attribute \code{ssdesignr_type = "prop_sup"},
 #' which allows its validation when passed to \code{\link{ss_cluster}}.
 #'
-#' @importFrom dplyr mutate filter select
-#' @importFrom purrr pmap map_dbl
 #' @importFrom rpact getSampleSizeRates
-#' @importFrom exact2x2 ss2x2 powerPaired2x2
-#'
 #' @examples
-#' \dontrun{
 #' # Chi-squared test with equal group sizes
-# ss_prop_sup(
-#   p1           = c(0.20, 0.30),
-#   p2           = 0.70,
-#   power        = c(0.80, 0.90),
-#   missing_prop = 0.5,
-#   kappa        = 1,
-#   choice       = "khi2",
-#   sided        = 2
-# )
-#
+#' ss_prop_sup(
+#'   p1           = c(0.20, 0.30),
+#'   p2           = 0.70,
+#'   power        = c(0.80, 0.90),
+#'   missing_prop = 0.5,
+#'   kappa        = 1,
+#'   choice       = "khi2",
+#'   sided        = 2
+#' )
+#'
 #' # Fisher's exact test with unequal group sizes
-# ss_prop_sup(
-#   p1           = 0.20,
-#   p2           = 0.70,
-#   power        = 0.80,
-#   kappa        = 0.5,
-#   choice       = "fisher",
-#   sided        = 2
-# )
+#' ss_prop_sup(
+#'   p1           = 0.20,
+#'   p2           = 0.70,
+#'   power        = 0.80,
+#'   kappa        = 0.5,
+#'   choice       = "fisher",
+#'   sided        = 2
+#' )
 #'
 #' # McNemar's test for paired data
-# ss_prop_sup(
-#   p01    = 0.10,
-#   p10    = 0.20,
-#   power  = c(0.80, 0.90),
-#   choice = "mcnemar"
-# )
-#' }
+#' ss_prop_sup(
+#'   p01    = 0.10,
+#'   p10    = 0.50,
+#'   power  = 0.80,
+#'   choice = "mcnemar"
+#' )
 #'
 #' @export
 
@@ -164,8 +158,6 @@ if (choice == "mcnemar") {
 
     if (choice == "mcnemar") {
 
-      alt <- if (sided == 2) {"two.sided"} else if (p10 > p01) {"greater"} else {"less"}
-
     # ------------------------------------
     # Grille de parametres
     # ------------------------------------
@@ -183,24 +175,32 @@ if (choice == "mcnemar") {
     # Calcul
     # ------------------------------------
     for (i in seq_len(nrow(params))) {
+
+      current_p01 <- params$p01[i]
+      current_p10 <- params$p10[i]
+
+      if (current_p01 == current_p10) {
+        stop("Aucune difference attendue entre p01 et p10 : calcul de puissance impossible.")
+      }
+
+      alt <- if (sided == 2) "two.sided" else "one.sided"
+
       current_power <- params$power[i]
       current_alpha <- params$alpha[i]
 
       N <- 5
       repeat {
         pw <- exact2x2::powerPaired2x2(
-          pb          = p10,
-          pc          = p01,
+          pb          = current_p10,
+          pc          = current_p01,
           npairs      = N,
           sig.level   = current_alpha,
           alternative = alt
         )$power
-        cat("\r", paste0("Recherche de N (power = ", current_power, ", alpha = ", current_alpha,") : essai N = ", N, "   "), sep = "")
 
         if (pw >= current_power) break
         N <- N + 1
       }
-      cat("\n")
       n_total_values[i] <- N
     }
 

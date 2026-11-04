@@ -36,7 +36,6 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Calculate the sample size for a superiority trial comparing two means
 #' res <- ss_mean_sup(
 #'   mu1   = 10,
@@ -64,7 +63,6 @@
 #'   methodologiste = "Methodologist name",
 #'   biostatisticien = "Biostatistician name"
 #' )
-#' }
 #'
 
 ss_report <- function(

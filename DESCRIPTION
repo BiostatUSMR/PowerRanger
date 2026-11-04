@@ -3,11 +3,13 @@ Type: Package
 Title: Randomization and Sample Size Calculation for Clinical Trials
 Version: 0.1.0
 Authors@R: c(
-    person("USMR", "CHU de Bordeaux", role = c("aut", "cre"), email = "biostatisticiens.usmr@chu-bordeaux.fr"),
-    person("Aurore",  "Georget",role = "aut", email = "biostatisticiens.usmr@chu-bordeaux.fr"),
-    person("Marion",  "Kret",   role = "aut", email = "biostatisticiens.usmr@chu-bordeaux.fr"),
-    person("Thomas",  "Ferté",  role = "aut", email = "biostatisticiens.usmr@chu-bordeaux.fr"),
-    person("Typhania", "Akoto",  role = "aut", email = "biostatisticiens.usmr@chu-bordeaux.fr"))
+person("Aurore", "Georget",       role = c("aut", "cre"), email = "biostatisticiens.usmr@chu-bordeaux.fr"),
+person("Marion", "Kret",          role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"),
+person("Thomas", "Ferté",         role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"),
+person("Typhania", "Akoto",       role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"),
+person("USMR", "CHU de Bordeaux", role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"))
+Maintainer: Aurore Georget <biostatisticiens.usmr@chu-bordeaux.fr>
+
 Description: Provides tools for the design of clinical trials, including 
     randomization and treatment allocation list generation 
     and sample size calculation.
@@ -18,6 +20,20 @@ Description: Provides tools for the design of clinical trials, including
     (including parallel, baseline-period, and stepped-wedge designs), 
     precision-based calculations, and phase II designs based on Fleming's 
     and A'Hern's methods.
+    References:
+      A'Hern (2001) <doi:10.1002/sim.721>;
+      Brown et al. (2001) <doi:10.1214/ss/1009213286>;
+      Donner and Klar (2000, ISBN:9780470711002);
+      Eldridge et al. (2006) <doi:10.1093/ije/dyl129>;
+      Farrington and Manning (1990) <doi:10.1002/sim.4780091208>;
+      Fleming (1982) <doi:10.2307/2530297>;
+      Fleiss (1981, ISBN:9780471064282);
+      Happ et al. (2019) <doi:10.1002/sim.7983>;
+      McNemar (1947) <doi:10.1007/BF02295996>;
+      Teerenstra et al. (2012) <doi:10.1002/sim.5352>;
+      Wassmer and Brannath (2025, ISBN:978-3-031-89668-2);
+      Woertman et al. (2013) <doi:10.1016/j.jclinepi.2013.01.009>.
+      
 License: MIT + file LICENSE
 Depends: R (>= 4.1.0)
 Encoding: UTF-8

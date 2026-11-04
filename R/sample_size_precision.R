@@ -30,15 +30,9 @@
 #' }
 #' @export
 #'
-#' @importFrom dplyr mutate select
-#' @importFrom purrr pmap map_dbl
-#' @importFrom presize prec_prop prec_sens prec_spec
-#'
 #' @examples
-#' \dontrun{
 #' ss_precision(p=c(0.10,0.15,0.20,0.25,0.30,0.35,0.40),
 #' missing_prop =c(0.1,0.2))
-#' }
 
 ss_precision <- function(
     p = NULL,
@@ -72,8 +66,10 @@ ss_precision <- function(
   if (is.null(p) & is.null(sens) & is.null(spec))
     stop("Vous devez fournir au moins un des arguments 'p', 'sens' ou 'spec'.")
 
-  if (!is.null(p) & !is.null(prev))
+  if (!is.null(p) & !is.null(prev)) {
     warning("'prev' est ignore lorsque 'p' est specifie (utilise uniquement pour 'sens'/'spec').")
+    prev <- NULL
+  }
 
   if((!is.null(sens) | !is.null(spec)) & is.null(prev))
     stop("Argument 'prev' requis lorsque 'sens' ou 'spec' est sp\u00e9cifi\u00e9.")
