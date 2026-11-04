@@ -1,7 +1,7 @@
 Package: PowerRanger
 Type: Package
 Title: Randomization and Sample Size Calculation for Clinical Trials
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
     person("Aurore", "Georget",       role = c("aut", "cre"), email = "biostatisticiens.usmr@chu-bordeaux.fr"),
     person("Marion", "Kret",          role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"),
