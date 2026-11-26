@@ -7,12 +7,12 @@
 #' \code{\link{init_essai}}.
 #' For the Ennov system, packaging modalities defined through
 #' \code{conditionnements} are also assigned to treatment boxes and included
-#' in the generated TXT, Excel and PDF outputs.#'
+#' in the generated TXT, Excel and PDF outputs.
 #' The generated list is automatically exported in the
 #' appropriate formats, depending on the selected system, and is also
 #' returned as a data frame for inspection.
 #'
-#' @param essai Liste. Trial object created with \code{\link{init_essai}}.
+#' @param essai List. Trial object created with \code{\link{init_essai}}.
 #'   For example: \code{essai <- init_essai(...)}.
 #' @param mini Integer. First treatment box number.
 #' @param maxi Integer. Last treatment box number.
@@ -24,7 +24,8 @@
 #'   Only used with the REDCap system.
 #' @param col_widths Character vector. Widths of the columns in the generated PDF table.
 #'   For example, \code{c("2cm", "3cm", "4cm")}. If \code{NULL}, column widths are automatically determined.
-#' @param chemin Character string. Path to the output directory. If \code{NULL}, the current working directory is used.
+#' @param chemin Character string. Path to the output directory. If \code{NULL}, the files are written to the current
+#' working directory. Use \code{tempdir()} to avoid writing to the working directory (as in the examples).
 #'
 #' @return A data frame containing the generated treatment allocation list.
 #' The list is also exported to files:
@@ -35,44 +36,53 @@
 #'   }
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' # Exemple simple
 #' essai <- init_essai(
-#' nom_etude = "ESSAI_ABC", circuit = "ennov", k = 2,
-#' block_sizes = c(4), nb_block = c(10),
-#' arm_label = c("Placebo", "Traitement"), arm_code = c(0, 1)
+#'   nom_etude = "ESSAI_ABC", circuit = "ennov", k = 2,
+#'   block_sizes = c(4), nb_block = c(10),
+#'   arm_label = c("Placebo", "Traitement"), arm_code = c(0, 1),
+#'   strat_vars = list(
+#'     centre = list(codes = c(1, 2), labels = c("Centre 1", "Centre 2"))
+#'   )
 #' )
+#'
 #' df <- corresp(essai, mini = 1, maxi = 50, seed = 42,
-#' statut = "FICTIVE", version = "v01")
+#'               statut = "FICTIVE", version = "v01",
+#'               chemin = tempdir())
 #' head(df)
 #'
 #' # Exemple avec des conditionnements
 #' essai_cond <- init_essai(
-#' nom_etude = "ESSAI_ABC_COND", circuit = "ennov", k = 2,
-#' block_sizes = c(4), nb_block = c(10),
-#' arm_label = c("Placebo", "Traitement"), arm_code = c(0, 1),
-#' conditionnements = list(
-#' "1" = data.frame(
-#' code = c(10, 20),
-#' label = c("Boite de 10", "Boite de 20"),
-#' n = c(40, 60),
-#' stringsAsFactors = FALSE
-#' ),
-#' "2" = data.frame(
-#' code = c(10, 20),
-#' label = c("Boite de 10", "Boite de 20"),
-#' n = c(50, 50),
-#' stringsAsFactors = FALSE
-#' )
-#' )
+#'   nom_etude = "ESSAI_ABC_COND", circuit = "ennov", k = 2,
+#'   block_sizes = c(4), nb_block = c(10),
+#'   arm_label = c("Placebo", "Traitement"), arm_code = c(0, 1),
+#'   strat_vars = list(
+#'     centre = list(codes = c(1, 2), labels = c("Centre 1", "Centre 2"))
+#'   ),
+#'   conditionnements = list(
+#'     "1" = data.frame(
+#'       code = c(10, 20),
+#'       label = c("Boite de 10", "Boite de 20"),
+#'       n = c(10, 15),
+#'       stringsAsFactors = FALSE
+#'     ),
+#'     "2" = data.frame(
+#'       code = c(10, 20),
+#'       label = c("Boite de 10", "Boite de 20"),
+#'       n = c(12, 13),
+#'       stringsAsFactors = FALSE
+#'     )
+#'   )
 #' )
 #' df_cond <- corresp(
-#' essai_cond,
-#' mini = 1,
-#' maxi = 100,
-#' seed = 42,
-#' statut = "FICTIVE",
-#' version = "v01"
+#'   essai_cond,
+#'   mini = 1,
+#'   maxi = 50,
+#'   seed = 42,
+#'   statut = "FICTIVE",
+#'   version = "v01",
+#'   chemin = tempdir()
 #' )
 #' head(df_cond)
 #' }
@@ -196,7 +206,5 @@ corresp <- function(essai, mini, maxi, seed, statut, version,
   message("  ", file.path(chemin, nom_pdf))
   if (!is.null(nom_xls)) message("  ", nom_xls)
 
-  # --- Stockage du dataframe dans l'environnement ---
-  assign("df_correspondance", df, envir = parent.frame())
   invisible(df)
 }

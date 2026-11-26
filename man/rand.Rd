@@ -20,7 +20,8 @@ For example: \code{essai <- init_essai(...)}.}
 For example, \code{c("2cm", "3cm", "4cm")}. If \code{NULL}, column widths are
 automatically determined. The vector must contain one element for each column of the generated data frame.}
 
-\item{chemin}{Character string. Path to the output directory. If \code{NULL}, the current working directory is used.}
+\item{chemin}{Character string. Path to the output directory. If \code{NULL}, the files are written to the current
+working directory. Use \code{tempdir()} to avoid writing to the working directory (as in the examples).}
 }
 \value{
 A data frame containing the generated randomization list. The list is also
@@ -33,22 +34,21 @@ Generates a randomization list according to the data management system (\code{"e
 data file and a PDF document and is also returned as a data frame for inspection.
 }
 \examples{
-\dontrun{
+\donttest{
+# Circuit Ennov (stratification obligatoire)
 essai <- init_essai(
   nom_etude = "ESSAI_ABC", circuit = "ennov", k = 2,
   block_sizes = c(4), nb_block = c(10),
-  arm_label = c("Placebo", "Traitement"), arm_code = c(0, 1)
+  arm_label = c("Placebo", "Traitement"), arm_code = c(0, 1),
+  strat_vars = list(
+    centre = list(codes = c(1, 2), labels = c("Centre 1", "Centre 2"))
+  )
 )
 
 # Inspect the generated data frame and export the files
-df <- rand(essai, seed = 42, statut = "FICTIVE", version = "v01")
+df <- rand(essai, seed = 42, statut = "FICTIVE", version = "v01",
+           chemin = tempdir())
 head(df)
-
-# Run two independent trials in parallel without conflicts
-essai_A <- init_essai("ESSAI_A", circuit = "ennov", ...)
-essai_B <- init_essai("ESSAI_B", circuit = "redcap", ...)
-df_A <- rand(essai_A, seed = 42, statut = "FICTIVE", version = "v01")
-df_B <- rand(essai_B, seed = 99, statut = "FICTIVE", version = "v01")
 }
 
 }

@@ -77,7 +77,7 @@ them as a list. The resulting object is intended to be passed to
 and treatment allocation lists.
 }
 \examples{
-\dontrun{
+\donttest{
 essai <- init_essai(
   nom_etude     = "ESSAI_CLINIQUE",
   circuit       = "ennov",
@@ -99,6 +99,6 @@ essai <- init_essai(
   id_etude      = "CHUBX2026-000",
   libelle_etude = "Full study title"
 )
-rand(essai, seed = 42, statut = "FICTIVE", version = "V01")
+rand(essai, seed = 42, statut = "FICTIVE", version = "V01", chemin = tempdir())
 }
 }

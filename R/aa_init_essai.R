@@ -35,7 +35,7 @@
 #' typically be assigned to an object, for example: \code{essai <- init_essai(...)}.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' essai <- init_essai(
 #'   nom_etude     = "ESSAI_CLINIQUE",
 #'   circuit       = "ennov",
@@ -57,8 +57,8 @@
 #'   id_etude      = "CHUBX2026-000",
 #'   libelle_etude = "Full study title"
 #' )
-#' rand(essai, seed = 42, statut = "FICTIVE", version = "V01")
-#' }
+#' rand(essai, seed = 42, statut = "FICTIVE", version = "V01", chemin = tempdir())
+#'}
 #' @export
 
 init_essai <- function(nom_etude,

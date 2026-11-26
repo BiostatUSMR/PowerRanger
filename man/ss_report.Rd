@@ -12,7 +12,8 @@ ss_report(
   methodologiste = NULL,
   biostatisticien = NULL,
   font = "Arial",
-  size = 11
+  size = 11,
+  chemin = NULL
 )
 }
 \arguments{
@@ -36,7 +37,11 @@ The result may also be returned by \code{ss_cluster()}.}
 
 \item{font}{Character string. Font family used in the report. Defaults to \code{"Arial"}.}
 
-\item{size}{Numeric. Base font size used in the report, in pixels. Defaults to \code{14}.}
+\item{size}{Numeric. Base font size used in the report, in points. Defaults to \code{11}.}
+
+\item{chemin}{Character string. Path to the output directory. If \code{NULL},
+the file is written to the current working directory. Use \code{tempdir()}
+to avoid writing to the working directory (as in the examples).}
 }
 \value{
 The path to the generated HTML file, returned invisibly.
@@ -58,6 +63,7 @@ browser. When the results table is wider than the available display area,
 a horizontal scrollbar is automatically provided.
 }
 \examples{
+\donttest{
 # Calculate the sample size for a superiority trial comparing two means
 res <- ss_mean_sup(
   mu1   = 10,
@@ -77,19 +83,14 @@ res_cluster <- ss_cluster(
 )
 
 # Generate the HTML report
-local({
-old_wd <- getwd()
-setwd(tempdir())
-
 ss_report(
   result = res_cluster,
   file = "sample_size_report.html",
   nom_etude = "Study name",
   investigateur = "Investigator name",
   methodologiste = "Methodologist name",
-  biostatisticien = "Biostatistician name"
+  biostatisticien = "Biostatistician name",
+  chemin = tempdir()
 )
-setwd(old_wd)
-})
-
+}
 }

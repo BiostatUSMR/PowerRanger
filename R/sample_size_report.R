@@ -24,7 +24,10 @@
 #' @param methodologiste Character string. Name of the methodologist. Defaults to \code{NULL}.
 #' @param biostatisticien Character string. Name of the biostatistician. Defaults to \code{NULL}.
 #' @param font Character string. Font family used in the report. Defaults to \code{"Arial"}.
-#' @param size Numeric. Base font size used in the report, in pixels. Defaults to \code{14}.
+#' @param size Numeric. Base font size used in the report, in points. Defaults to \code{11}.
+#' @param chemin Character string. Path to the output directory. If \code{NULL},
+#' the file is written to the current working directory. Use \code{tempdir()}
+#' to avoid writing to the working directory (as in the examples).
 #'
 #' @return The path to the generated HTML file, returned invisibly.
 #'
@@ -36,6 +39,7 @@
 #' @export
 #'
 #' @examples
+#' \donttest{
 #' # Calculate the sample size for a superiority trial comparing two means
 #' res <- ss_mean_sup(
 #'   mu1   = 10,
@@ -55,21 +59,16 @@
 #' )
 #'
 #' # Generate the HTML report
-#' local({
-#' old_wd <- getwd()
-#' setwd(tempdir())
-#'
 #' ss_report(
 #'   result = res_cluster,
 #'   file = "sample_size_report.html",
 #'   nom_etude = "Study name",
 #'   investigateur = "Investigator name",
 #'   methodologiste = "Methodologist name",
-#'   biostatisticien = "Biostatistician name"
+#'   biostatisticien = "Biostatistician name",
+#'   chemin = tempdir()
 #' )
-#' setwd(old_wd)
-#' })
-#'
+#'}
 
 ss_report <- function(
     result,
@@ -79,7 +78,8 @@ ss_report <- function(
     methodologiste = NULL,
     biostatisticien = NULL,
     font = "Arial",
-    size = 11
+    size = 11,
+    chemin = NULL
 ) {
 
   #--------------------------------------------------
@@ -99,6 +99,11 @@ ss_report <- function(
   is_cluster <- isTRUE(
     attr(result, "ssdesignr_cluster")
   )
+
+  if (is.null(chemin)) chemin <- getwd()
+
+  if (!dir.exists(chemin))
+    stop("Le chemin specifie n'existe pas.")
 
   #--------------------------------------------------
   # Titre
@@ -255,7 +260,7 @@ ss_report <- function(
 
   infos <- list()
   if (!is.null(nom_etude))
-  {infos <- c(infos,list(htmltools::tags$p(htmltools::tags$b("\u00C9tude : : "), nom_etude)))}
+  {infos <- c(infos,list(htmltools::tags$p(htmltools::tags$b("\u00C9tude : "), nom_etude)))}
   if (!is.null(investigateur))
   {infos <- c(infos,list(htmltools::tags$p(htmltools::tags$b("Investigateur : "),investigateur)))}
   if (!is.null(methodologiste))
@@ -293,7 +298,7 @@ ss_report <- function(
   # Export
   #--------------------------------------------------
 
-  full_path <- file.path(getwd(), file)
+  full_path <- file.path(chemin, file)
   htmltools::save_html(html = contenu, file = full_path)
   message("\u2714 Rapport HTML g\u00E9n\u00E9r\u00E9 sous : ", full_path)
   invisible(full_path)
