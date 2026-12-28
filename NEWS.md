@@ -1,3 +1,8 @@
+# PowerRanger 0.1.3
+
+* Resubmission to CRAN.
+* The maintainer address is now a personal address instead of a mailing list, as required by the CRAN policy.
+
 # PowerRanger 0.1.2
 
 * Resubmission to CRAN.

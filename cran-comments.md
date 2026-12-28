@@ -1,7 +1,7 @@
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 2 notes
 
-* The NOTE about future file timestamps is due to the inability to verify the current time and is not considered significant.
+* This is a resubmission of an archived package. The maintainer address was a   mailing list; it has been replaced by the personal address of the maintainer, as required by the CRAN policy.
 
-* This is a new release.
+* The NOTE about future file timestamps is due to the inability to verify the   current time and is not considered significant.

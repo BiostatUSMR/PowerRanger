@@ -1,14 +1,13 @@
 Package: PowerRanger
 Type: Package
 Title: Randomization and Sample Size Calculation for Clinical Trials
-Version: 0.1.2
+Version: 0.1.3
 Authors@R: c(
-    person("Aurore", "Georget",       role = c("aut", "cre"), email = "biostatisticiens.usmr@chu-bordeaux.fr"),
+    person("Aurore", "Georget",       role = c("aut", "cre"), email = "aurore.georget@chu-bordeaux.fr"),
     person("Marion", "Kret",          role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"),
     person("Thomas", "Ferté",         role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"),
     person("Typhania", "Akoto",       role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"),
     person("USMR", "CHU de Bordeaux", role = "aut",           email = "biostatisticiens.usmr@chu-bordeaux.fr"))
-Maintainer: Aurore Georget <biostatisticiens.usmr@chu-bordeaux.fr>
 Description: Provides tools for the design of clinical trials, including 
     randomization and treatment allocation list generation 
     and sample size calculation.
@@ -35,7 +34,6 @@ Description: Provides tools for the design of clinical trials, including
 License: MIT + file LICENSE
 Depends: R (>= 4.1.0)
 Encoding: UTF-8
-LazyData: true
 RoxygenNote: 7.3.3
 Imports:
     dplyr,
